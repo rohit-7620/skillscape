@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SkillAnalysis } from './skill-analysis';
 import { CareerPaths } from './career-paths';
@@ -27,9 +27,7 @@ export default function ResultsPage({
 
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-1 space-y-8">
-            <Suspense fallback={<SkillAnalysisSkeleton />}>
-                <SkillAnalysis skills={skills} />
-            </Suspense>
+           <SkillAnalysis skills={skills} />
         </div>
         <div className="lg:col-span-2">
             <Suspense fallback={<CareerPathsSkeleton />}>
@@ -41,32 +39,6 @@ export default function ResultsPage({
   );
 }
 
-function SkillAnalysisSkeleton() {
-  return (
-    <Card className="sticky top-24">
-      <CardHeader>
-        <CardTitle>Analyzing Your Skills...</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <div>
-          <h3 className="font-semibold mb-2">Key Proficiencies</h3>
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
-            <Skeleton className="h-4 w-2/3" />
-          </div>
-        </div>
-        <div>
-          <h3 className="font-semibold mb-2">Related Skills</h3>
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
 
 function CareerPathsSkeleton() {
     return (
