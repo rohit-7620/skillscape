@@ -17,10 +17,21 @@ const AnalyzeSkillsInputSchema = z.object({
 });
 export type AnalyzeSkillsInput = z.infer<typeof AnalyzeSkillsInputSchema>;
 
+const ProficiencySchema = z.object({
+  skill: z.string().describe('The name of the skill.'),
+  proficiency: z
+    .number()
+    .min(1)
+    .max(100)
+    .describe(
+      'A score from 1-100 representing the estimated proficiency level based on the user input.'
+    ),
+});
+
 const AnalyzeSkillsOutputSchema = z.object({
   keyProficiencies: z
-    .string()
-    .describe('A list of key skills and proficiencies identified from the user input.'),
+    .array(ProficiencySchema)
+    .describe('A list of key skills and their estimated proficiency scores.'),
   relatedSkills: z
     .string()
     .describe('A list of related or complementary skills based on a skills ontology.'),
@@ -40,18 +51,14 @@ const prompt = ai.definePrompt({
   name: 'analyzeSkillsAndMapToOntologyPrompt',
   input: {schema: AnalyzeSkillsInputSchema},
   output: {schema: AnalyzeSkillsOutputSchema},
-  prompt: `You are an AI career advisor. Analyze the following skills, experiences, and interests provided by the user to identify their key proficiencies, related skills based on a skills ontology, and potential career paths.
+  prompt: `You are an AI career advisor. Analyze the following skills, experiences, and interests provided by the user to identify their key proficiencies, assign a proficiency score (1-100) for each, identify related skills based on a skills ontology, and suggest potential career paths.
 
 Skills, Experiences, and Interests: {{{skills}}}
 
-Output the key proficiencies, related skills, and potential career paths in a structured format.
+Provide a proficiency score based on how strongly the user has mentioned the skill or related experiences. For example, if they mention 'expert in React' give a high score, but if they just list 'React', give a moderate score.
 
-Key Proficiencies:
-- ...
-Related Skills:
-- ...
-Potential Career Paths:
-- ...`,
+Output a JSON object with 'keyProficiencies' as an array of objects, 'relatedSkills' as a string, and 'potentialCareerPaths' as a string.
+`,
 });
 
 const analyzeSkillsAndMapToOntologyFlow = ai.defineFlow(

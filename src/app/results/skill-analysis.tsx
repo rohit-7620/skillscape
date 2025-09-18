@@ -1,20 +1,19 @@
 'use client';
 
-import { analyzeSkillsAndMapToOntology } from '@/ai/flows/analyze-skills-and-map-to-ontology';
+import { analyzeSkillsAndMapToOntology, AnalyzeSkillsOutput } from '@/ai/flows/analyze-skills-and-map-to-ontology';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Lightbulb, LoaderCircle, Volume2 } from 'lucide-react';
+import { Lightbulb, LoaderCircle, Volume2, BarChart } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import { ChartTooltipContent } from '@/components/ui/chart';
+
 
 // Define the structure of the analysis outside of the component for reuse.
-const getAnalysisStructure = (analysis: any) => [
-  {
-    title: 'Key Proficiencies',
-    text: analysis.keyProficiencies,
-  },
+const getAnalysisStructure = (analysis: AnalyzeSkillsOutput) => [
   {
     title: 'Related Skills to Explore',
     text: analysis.relatedSkills,
@@ -34,7 +33,7 @@ const renderList = (text: string) => (
 );
 
 export function SkillAnalysis({ skills }: { skills: string }) {
-  const [analysis, setAnalysis] = useState<any | null>(null);
+  const [analysis, setAnalysis] = useState<AnalyzeSkillsOutput | null>(null);
   const [loading, setLoading] = useState(true);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
@@ -58,12 +57,14 @@ export function SkillAnalysis({ skills }: { skills: string }) {
 
     setIsGeneratingAudio(true);
     try {
+      const proficiencyText = analysis.keyProficiencies.map(p => `${p.skill} at ${p.proficiency} percent proficiency.`).join(' ');
       const analysisSections = getAnalysisStructure(analysis);
-      const textToRead = analysisSections.map(section => `${section.title}. ${section.text}`).join('\n\n');
+      const textToRead = `Key Proficiencies: ${proficiencyText}. ` + analysisSections.map(section => `${section.title}. ${section.text}`).join('\n\n');
       
       const result = await textToSpeech(textToRead);
       setAudioUrl(result.media);
-    } catch (error) {
+    } catch (error)
+     {
       console.error("Failed to generate speech:", error);
     } finally {
       setIsGeneratingAudio(false);
@@ -100,6 +101,26 @@ export function SkillAnalysis({ skills }: { skills: string }) {
         <CardDescription>An AI-powered breakdown of your profile.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        <div>
+          <h3 className="font-semibold text-lg mb-4 text-primary flex items-center gap-2">
+            <BarChart />
+            Key Proficiencies
+          </h3>
+          <div className="h-[250px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <RechartsBarChart data={analysis.keyProficiencies} layout="vertical" margin={{ left: 10 }}>
+                <XAxis type="number" hide />
+                <YAxis dataKey="skill" type="category" width={100} tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
+                <Tooltip 
+                  cursor={{ fill: 'hsl(var(--muted))' }}
+                  content={<ChartTooltipContent indicator='dot' />}
+                />
+                <Bar dataKey="proficiency" radius={[0, 4, 4, 0]} fill="hsl(var(--primary))" />
+              </RechartsBarChart>
+            </ResponsiveContainer>
+          </div>
+          <Separator className="my-6" />
+        </div>
         {analysisSections.map(section => (
             <div key={section.title}>
                 <h3 className="font-semibold text-lg mb-2 text-primary">{section.title}</h3>
@@ -143,12 +164,10 @@ function SkillAnalysisSkeleton() {
       </CardHeader>
       <CardContent className="space-y-6">
         <div>
-          <h3 className="font-semibold mb-2">Key Proficiencies</h3>
-          <div className="space-y-2">
-            <Badge variant="secondary" className="text-sm w-3/4 h-5 animate-pulse"></Badge>
-            <Badge variant="secondary" className="text-sm w-1/2 h-5 animate-pulse"></Badge>
-            <Badge variant="secondary" className="text-sm w-2/3 h-5 animate-pulse"></Badge>
-          </div>
+          <h3 className="font-semibold mb-4">Key Proficiencies</h3>
+           <div className="h-[250px] w-full">
+                <Skeleton className="h-full w-full" />
+           </div>
         </div>
         <Separator />
         <div>
