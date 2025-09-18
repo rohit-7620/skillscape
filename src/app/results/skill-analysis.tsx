@@ -9,8 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Separator } from '@/components/ui/separator';
 import { Lightbulb, LoaderCircle, Volume2, BarChart } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Skeleton } from '@/components/ui/skeleton';
 
 
@@ -33,13 +32,6 @@ const renderList = (text: string) => (
       ))}
     </div>
 );
-
-const chartConfig = {
-  proficiency: {
-    label: "Proficiency",
-    color: "hsl(var(--primary))",
-  },
-} satisfies ChartConfig;
 
 export function SkillAnalysis({ skills }: { skills: string }) {
   const [analysis, setAnalysis] = useState<AnalyzeSkillsOutput | null>(null);
@@ -116,29 +108,33 @@ export function SkillAnalysis({ skills }: { skills: string }) {
             Key Proficiencies
           </h3>
           <div className="h-[250px]">
-            <ChartContainer config={chartConfig} className="w-full h-full">
+            <ResponsiveContainer width="100%" height="100%">
                 <RechartsBarChart
                     data={analysis.keyProficiencies}
                     layout="vertical"
-                    margin={{ left: 10, right: 10 }}
-                    accessibilityLayer
+                    margin={{ left: 10, right: 10, top: 10, bottom: 10 }}
                 >
                     <XAxis type="number" hide />
                     <YAxis
-                    dataKey="skill"
-                    type="category"
-                    width={80}
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 12 }}
+                        dataKey="skill"
+                        type="category"
+                        width={80}
+                        tickLine={false}
+                        axisLine={false}
+                        tick={{ fontSize: 12, fill: 'hsl(var(--foreground))' }}
                     />
-                    <ChartTooltip
-                    cursor={{ fill: 'hsl(var(--muted))' }}
-                    content={<ChartTooltipContent indicator='dot' />}
+                    <Tooltip
+                        cursor={{ fill: 'hsl(var(--muted))' }}
+                        contentStyle={{
+                            backgroundColor: 'hsl(var(--background))',
+                            borderColor: 'hsl(var(--border))',
+                            borderRadius: 'var(--radius)',
+                        }}
+                        labelStyle={{ color: 'hsl(var(--foreground))' }}
                     />
-                    <Bar dataKey="proficiency" radius={[0, 4, 4, 0]} fill="var(--color-proficiency)" />
+                    <Bar dataKey="proficiency" radius={[0, 4, 4, 0]} fill="hsl(var(--primary))" />
                 </RechartsBarChart>
-            </ChartContainer>
+            </ResponsiveContainer>
           </div>
           <Separator className="my-6" />
         </div>
