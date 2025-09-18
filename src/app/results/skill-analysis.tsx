@@ -1,3 +1,4 @@
+
 'use client';
 
 import { analyzeSkillsAndMapToOntology, AnalyzeSkillsOutput } from '@/ai/flows/analyze-skills-and-map-to-ontology';
@@ -10,6 +11,7 @@ import { Lightbulb, LoaderCircle, Volume2, BarChart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { ChartTooltipContent } from '@/components/ui/chart';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 // Define the structure of the analysis outside of the component for reuse.
