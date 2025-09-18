@@ -19,7 +19,7 @@ export type FindJobListingsInput = z.infer<typeof FindJobListingsInputSchema>;
 const JobListingSchema = z.object({
     title: z.string().describe('The job title.'),
     company: z.string().describe('The name of the company hiring.'),
-    location: z.string().describe('The location of the job (e.g., City, ST or Remote).'),
+    location: z.string().describe('The location of the job (e.g., City, ST or Remote). Should be a city in India.'),
     url: z.string().url().describe('A fictional URL to the job application.'),
 });
 
@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
   name: 'findJobListingsPrompt',
   input: { schema: FindJobListingsInputSchema },
   output: { schema: FindJobListingsOutputSchema },
-  prompt: `You are a job search assistant. Find 4 relevant, fictional job listings for a " {{{desiredCareerPath}}} " career. Create realistic company names and locations. Provide fictional but valid URLs for each listing.
+  prompt: `You are a job search assistant. Find 4 relevant, fictional job listings for a " {{{desiredCareerPath}}} " career. The job locations should be in India. Create realistic company names. Provide fictional but valid URLs for each listing.
 
 Output MUST be a JSON array.`,
 });

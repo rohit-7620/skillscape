@@ -2,51 +2,51 @@
   "placeholderImages": [
     {
       "id": "course-1",
-      "description": "Abstract visualization of code on a screen",
-      "imageUrl": "https://picsum.photos/seed/course1/400/225",
-      "imageHint": "tech course"
+      "description": "A person taking an online course on a laptop, with a clean and modern interface.",
+      "imageUrl": "https://picsum.photos/seed/online-course/400/225",
+      "imageHint": "online course"
     },
     {
       "id": "course-2",
-      "description": "Network graph for data science",
-      "imageUrl": "https://picsum.photos/seed/course2/400/225",
-      "imageHint": "data science"
+      "description": "A vibrant data visualization dashboard displayed on a screen.",
+      "imageUrl": "https://picsum.photos/seed/data-viz/400/225",
+      "imageHint": "data visualization"
     },
     {
       "id": "course-3",
-      "description": "Person working on a laptop with code",
-      "imageUrl": "https://picsum.photos/seed/course3/400/225",
-      "imageHint": "coding project"
+      "description": "A developer's desk with multiple monitors showing code and design mockups.",
+      "imageUrl": "https://picsum.photos/seed/developer-desk/400/225",
+      "imageHint": "coding desk"
     },
     {
       "id": "course-4",
-      "description": "Gantt chart and project plan",
-      "imageUrl": "https://picsum.photos/seed/course4/400/225",
-      "imageHint": "project management"
+      "description": "A team collaborating around a whiteboard with project plans and sticky notes.",
+      "imageUrl": "https://picsum.photos/seed/team-collab/400/225",
+      "imageHint": "team meeting"
     },
     {
       "id": "logo-1",
-      "description": "Minimalist logo for Innovate Inc.",
-      "imageUrl": "https://picsum.photos/seed/logo1/100/100",
-      "imageHint": "tech logo"
+      "description": "A modern, abstract logo with blue and green gradients.",
+      "imageUrl": "https://picsum.photos/seed/tech-logo-1/100/100",
+      "imageHint": "modern logo"
     },
     {
       "id": "logo-2",
-      "description": "Minimalist logo for FutureTech",
-      "imageUrl": "https://picsum.photos/seed/logo2/100/100",
-      "imageHint": "futuristic logo"
+      "description": "A geometric logo representing connectivity and networks.",
+      "imageUrl": "https://picsum.photos/seed/tech-logo-2/100/100",
+      "imageHint": "network logo"
     },
     {
       "id": "logo-3",
-      "description": "Minimalist logo for Creative Solutions",
-      "imageUrl": "https://picsum.photos/seed/logo3/100/100",
-      "imageHint": "creative logo"
+      "description": "A sleek, minimalist logo featuring a stylized letter 'C'.",
+      "imageUrl": "https://picsum.photos/seed/creative-logo/100/100",
+      "imageHint": "minimalist logo"
     },
     {
       "id": "logo-4",
-      "description": "Minimalist logo for DataDriven Co.",
-      "imageUrl": "https://picsum.photos/seed/logo4/100/100",
-      "imageHint": "data logo"
+      "description": "A logo with sharp angles and a bold font, suggesting data and precision.",
+      "imageUrl": "https://picsum.photos/seed/data-logo-bold/100/100",
+      "imageHint": "bold data logo"
     }
   ]
 }

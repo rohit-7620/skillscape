@@ -30,9 +30,9 @@ export default function Home() {
           </div>
           <div className="hidden md:block">
             <Image
-              src="https://picsum.photos/seed/career-compass/600/600"
+              src="https://picsum.photos/seed/people-working/600/600"
               alt="An abstract image representing career paths and connections"
-              data-ai-hint="abstract career"
+              data-ai-hint="people working modern office"
               width={600}
               height={600}
               className="rounded-xl shadow-2xl"

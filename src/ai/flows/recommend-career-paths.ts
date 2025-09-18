@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -36,11 +37,11 @@ const prompt = ai.definePrompt({
   name: 'recommendCareerPathsPrompt',
   input: {schema: RecommendCareerPathsInputSchema},
   output: {schema: RecommendCareerPathsOutputSchema},
-  prompt: `You are an AI career advisor. Analyze the user's skills, experiences, and interests to provide personalized career path suggestions.
+  prompt: `You are an AI career advisor. Analyze the user's skills, experiences, and interests to provide personalized career path suggestions relevant to the job market in India.
 
 Skills, Experiences, and Interests: {{{skills}}}
 
-Consider current job market trends and provide a detailed description of each career path, including typical responsibilities, required skills, trending opportunities, and example job positions. Return an array of possible career paths.  Do not suggest more than 5 career paths.
+Consider current job market trends in India and provide a detailed description of each career path, including typical responsibilities, required skills, trending opportunities, and example job positions. Return an array of possible career paths.  Do not suggest more than 5 career paths.
 
 Output MUST be a JSON array.
 `, config: {
