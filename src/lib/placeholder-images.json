@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "course-1",
+      "description": "Abstract visualization of code on a screen",
+      "imageUrl": "https://picsum.photos/seed/course1/400/225",
+      "imageHint": "tech course"
+    },
+    {
+      "id": "course-2",
+      "description": "Network graph for data science",
+      "imageUrl": "https://picsum.photos/seed/course2/400/225",
+      "imageHint": "data science"
+    },
+    {
+      "id": "course-3",
+      "description": "Person working on a laptop with code",
+      "imageUrl": "https://picsum.photos/seed/course3/400/225",
+      "imageHint": "coding project"
+    },
+    {
+      "id": "course-4",
+      "description": "Gantt chart and project plan",
+      "imageUrl": "https://picsum.photos/seed/course4/400/225",
+      "imageHint": "project management"
+    },
+    {
+      "id": "logo-1",
+      "description": "Minimalist logo for Innovate Inc.",
+      "imageUrl": "https://picsum.photos/seed/logo1/100/100",
+      "imageHint": "tech logo"
+    },
+    {
+      "id": "logo-2",
+      "description": "Minimalist logo for FutureTech",
+      "imageUrl": "https://picsum.photos/seed/logo2/100/100",
+      "imageHint": "futuristic logo"
+    },
+    {
+      "id": "logo-3",
+      "description": "Minimalist logo for Creative Solutions",
+      "imageUrl": "https://picsum.photos/seed/logo3/100/100",
+      "imageHint": "creative logo"
+    },
+    {
+      "id": "logo-4",
+      "description": "Minimalist logo for DataDriven Co.",
+      "imageUrl": "https://picsum.photos/seed/logo4/100/100",
+      "imageHint": "data logo"
+    }
+  ]
 }
