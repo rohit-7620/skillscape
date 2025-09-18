@@ -4,7 +4,7 @@
 /**
  * @fileOverview A career path recommendation AI agent.
  *
- * - recommendCareerPaths - A function that handles the career path recommendation process.
+_ * - recommendCareerPaths - A function that handles the career path recommendation process.
  * - RecommendCareerPathsInput - The input type for the recommendCareerPaths function.
  * - RecommendCareerPathsOutput - The return type for the recommendCareerPaths function.
  */
