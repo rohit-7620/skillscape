@@ -68,18 +68,22 @@ export default function ResumePage() {
     }
   };
 
+  const handlePrint = () => {
+    window.print();
+  }
+
 
   return (
-    <div className="container mx-auto px-4 md:px-6 py-12">
-      <div className="space-y-2 mb-12 text-center">
+    <div className="container mx-auto px-4 md:px-6 py-12 print:py-0">
+      <div className="space-y-2 mb-12 text-center print:hidden">
         <h1 className="text-4xl md:text-5xl font-bold font-headline">Resume Builder</h1>
         <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
           Create a professional resume tailored to your target career path.
         </p>
       </div>
 
-      <Card className="max-w-4xl mx-auto shadow-lg">
-        <CardHeader>
+      <Card className="max-w-4xl mx-auto shadow-lg print:shadow-none print:border-none print:max-w-none">
+        <CardHeader className="print:hidden">
           <CardTitle>Your Professional Resume</CardTitle>
           <CardDescription>Fill in the sections below. Your data is saved as you type.</CardDescription>
         </CardHeader>
@@ -117,7 +121,7 @@ export default function ResumePage() {
           <div className="space-y-4">
             <h3 className="text-xl font-semibold border-b pb-2">Work Experience</h3>
             {workExperiences.map((exp, index) => (
-              <div key={exp.id} className="space-y-6 p-4 border rounded-lg relative">
+              <div key={exp.id} className="space-y-6 p-4 border rounded-lg relative print:border-none print:p-0">
                    <div className="grid md:grid-cols-2 gap-4">
                        <div className="space-y-2">
                           <Label>Job Title</Label>
@@ -153,7 +157,7 @@ export default function ResumePage() {
                       <Button 
                         variant="outline" 
                         size="sm" 
-                        className="mt-2"
+                        className="mt-2 print:hidden"
                         onClick={() => handleGenerateExperience(exp.id)}
                         disabled={generatingExperienceId === exp.id}
                       >
@@ -162,7 +166,7 @@ export default function ResumePage() {
                       </Button>
                   </div>
                    {workExperiences.length > 1 && (
-                      <div className="absolute top-2 right-2">
+                      <div className="absolute top-2 right-2 print:hidden">
                           <Button variant="ghost" size="icon" className="text-destructive" onClick={() => removeExperience(exp.id)}>
                               <Trash2 className="w-4 h-4"/>
                               <span className="sr-only">Delete Experience</span>
@@ -171,7 +175,7 @@ export default function ResumePage() {
                    )}
               </div>
             ))}
-            <Button variant="outline" className="w-full" onClick={addExperience}>
+            <Button variant="outline" className="w-full print:hidden" onClick={addExperience}>
                 <PlusCircle className="mr-2 h-4 w-4" /> Add Experience
             </Button>
           </div>
@@ -185,8 +189,8 @@ export default function ResumePage() {
           </div>
 
         </CardContent>
-        <CardFooter>
-          <Button>
+        <CardFooter className="print:hidden">
+          <Button onClick={handlePrint}>
             <Download className="mr-2 h-4 w-4" /> Download as PDF
           </Button>
         </CardFooter>
