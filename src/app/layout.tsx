@@ -5,9 +5,9 @@ import { Header } from '@/components/header';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'CareerCompass AI - Personalized Career Advisor',
+  title: 'SkillScape - Personalized Career Advisor',
   description:
-    'Mapping skills, recommending career paths, and preparing students for the evolving job market.',
+    'Mapping skills, recommending career paths, and preparing users for the evolving job market.',
 };
 
 export default function RootLayout({

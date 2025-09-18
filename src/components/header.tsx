@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
-import { FileText, Home } from 'lucide-react';
+import { FileText, Home, LogIn } from 'lucide-react';
+import { Separator } from './ui/separator';
 
 export function Header() {
   return (
@@ -22,8 +23,14 @@ export function Header() {
             </Link>
           </Button>
         </nav>
-        <div className="md:hidden">
-            {/* Mobile menu could be added here */}
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" asChild>
+            <Link href="#">Login</Link>
+          </Button>
+          <Separator orientation='vertical' className='h-6' />
+           <Button asChild>
+            <Link href="#">Register</Link>
+          </Button>
         </div>
       </div>
     </header>

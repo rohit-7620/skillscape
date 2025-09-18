@@ -15,7 +15,7 @@ export default function Home() {
               Unlock Your Career Potential
             </h1>
             <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
-              CareerCompass AI analyzes your unique skills, experiences, and interests to chart a personalized course for your professional journey.
+              SkillScape analyzes your unique skills, experiences, and interests to chart a personalized course for your professional journey.
             </p>
             <div className="bg-card p-6 rounded-lg shadow-md">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
