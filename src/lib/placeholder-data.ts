@@ -1,3 +1,6 @@
+// This file is no longer used for dynamic content, but is kept for reference
+// or if you need to switch back to static data.
+
 export const learningResources = [
   {
     id: 'lr1',

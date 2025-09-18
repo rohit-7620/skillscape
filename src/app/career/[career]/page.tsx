@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Target, GraduationCap, Briefcase } from 'lucide-react';
 import { GapAnalysis } from './gap-analysis';
-import { learningResources, jobListings } from '@/lib/placeholder-data';
+import { recommendLearningResources } from '@/ai/flows/recommend-learning-resources';
+import { findJobListings } from '@/ai/flows/find-job-listings';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
@@ -24,8 +25,6 @@ export default function CareerPage({
   if (!skills) {
     notFound();
   }
-  
-  const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id);
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12">
@@ -46,36 +45,9 @@ export default function CareerPage({
             <GraduationCap className="text-primary w-8 h-8" />
             Personalized Learning Plan
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {learningResources.map(resource => {
-              const image = getImage(resource.imageId);
-              return (
-              <Card key={resource.id} className="overflow-hidden flex flex-col">
-                {image && 
-                  <Image
-                    src={image.imageUrl}
-                    alt={image.description}
-                    data-ai-hint={image.imageHint}
-                    width={400}
-                    height={225}
-                    className="w-full h-auto aspect-video object-cover"
-                  />
-                }
-                <CardHeader>
-                  <CardTitle className="text-lg">{resource.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <Badge>{resource.type}</Badge>
-                  <p className="text-sm text-muted-foreground mt-2">{resource.provider}</p>
-                </CardContent>
-                <CardFooter>
-                    <Button variant="outline" asChild className="w-full">
-                        <Link href={resource.url} target="_blank">View Resource</Link>
-                    </Button>
-                </CardFooter>
-              </Card>
-            )})}
-          </div>
+          <Suspense fallback={<LearningPlanSkeleton />}>
+            <LearningPlan desiredCareerPath={career} />
+          </Suspense>
         </section>
 
         <section className="space-y-6">
@@ -83,13 +55,67 @@ export default function CareerPage({
             <Briefcase className="text-primary w-8 h-8" />
             Relevant Open Positions
           </h2>
-          <Card>
+          <Suspense fallback={<JobSearchSkeleton />}>
+            <JobSearch desiredCareerPath={career} />
+          </Suspense>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+async function LearningPlan({ desiredCareerPath }: { desiredCareerPath: string }) {
+  const learningResources = await recommendLearningResources({ desiredCareerPath });
+  const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id);
+  const imageIds = ['course-1', 'course-2', 'course-3', 'course-4'];
+
+  return (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {learningResources.map((resource, index) => {
+        const image = getImage(imageIds[index % imageIds.length]);
+        return (
+        <Card key={index} className="overflow-hidden flex flex-col">
+          {image && 
+            <Image
+              src={image.imageUrl}
+              alt={image.description}
+              data-ai-hint={image.imageHint}
+              width={400}
+              height={225}
+              className="w-full h-auto aspect-video object-cover"
+            />
+          }
+          <CardHeader>
+            <CardTitle className="text-lg">{resource.title}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex-grow">
+            <Badge>{resource.type}</Badge>
+            <p className="text-sm text-muted-foreground mt-2">{resource.provider}</p>
+          </CardContent>
+          <CardFooter>
+              <Button variant="outline" asChild className="w-full">
+                  <Link href={resource.url} target="_blank">View Resource</Link>
+              </Button>
+          </CardFooter>
+        </Card>
+      )})}
+    </div>
+  )
+}
+
+async function JobSearch({ desiredCareerPath }: { desiredCareerPath: string }) {
+    const jobListings = await findJobListings({ desiredCareerPath });
+    const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id);
+    const logoIds = ['logo-1', 'logo-2', 'logo-3', 'logo-4'];
+
+    return (
+        <Card>
             <CardContent className="p-0">
                 <div className="divide-y">
-                    {jobListings.map(job => {
-                        const logo = getImage(job.logoId);
+                    {jobListings.map((job, index) => {
+                        const logo = getImage(logoIds[index % logoIds.length]);
                         return (
-                            <div key={job.id} className="p-4 grid grid-cols-[auto,1fr,auto] items-center gap-4 hover:bg-muted/50">
+                            <div key={index} className="p-4 grid grid-cols-[auto,1fr,auto] items-center gap-4 hover:bg-muted/50">
                                 {logo ? 
                                     <Image src={logo.imageUrl} alt={`${job.company} logo`} data-ai-hint={logo.imageHint} width={48} height={48} className="rounded-md" /> 
                                     : <div className="w-12 h-12 rounded-md bg-muted"></div>
@@ -106,12 +132,10 @@ export default function CareerPage({
                     })}
                 </div>
             </CardContent>
-          </Card>
-        </section>
-      </div>
-    </div>
-  );
+        </Card>
+    );
 }
+
 
 function GapAnalysisSkeleton() {
   return (
@@ -140,4 +164,40 @@ function GapAnalysisSkeleton() {
       </CardContent>
     </Card>
   );
+}
+
+function LearningPlanSkeleton() {
+  return (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {[...Array(4)].map((_, i) => (
+        <Card key={i}>
+            <Skeleton className="w-full h-auto aspect-video" />
+            <CardHeader><Skeleton className="h-5 w-3/4" /></CardHeader>
+            <CardContent><Skeleton className="h-4 w-1/4" /></CardContent>
+            <CardFooter><Skeleton className="h-10 w-full" /></CardFooter>
+        </Card>
+      ))}
+    </div>
+  )
+}
+
+function JobSearchSkeleton() {
+    return (
+        <Card>
+            <CardContent className="p-0">
+                <div className="divide-y">
+                    {[...Array(4)].map((_, i) => (
+                        <div key={i} className="p-4 grid grid-cols-[auto,1fr,auto] items-center gap-4">
+                            <Skeleton className="w-12 h-12 rounded-md" /> 
+                            <div className="space-y-2">
+                                <Skeleton className="h-5 w-3/4" />
+                                <Skeleton className="h-4 w-1/2" />
+                            </div>
+                            <Skeleton className="h-10 w-24" />
+                        </div>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
+    );
 }
