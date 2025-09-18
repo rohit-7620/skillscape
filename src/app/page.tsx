@@ -1,3 +1,4 @@
+
 import { SkillsForm } from '@/components/skills-form';
 import { Wand2 } from 'lucide-react';
 import Image from 'next/image';
@@ -30,9 +31,9 @@ export default function Home() {
           </div>
           <div className="hidden md:block">
             <Image
-              src="https://picsum.photos/seed/compass-guidance/600/600"
-              alt="An abstract image representing career paths and guidance with a compass"
-              data-ai-hint="career guidance compass map"
+              src="https://picsum.photos/seed/career-path/600/600"
+              alt="An abstract image representing a professional journey with multiple career paths"
+              data-ai-hint="career journey paths"
               width={600}
               height={600}
               className="rounded-xl shadow-2xl"
