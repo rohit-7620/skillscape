@@ -25,11 +25,11 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <Button variant="ghost" asChild>
-            <Link href="#">Login</Link>
+            <Link href="/login">Login</Link>
           </Button>
           <Separator orientation='vertical' className='h-6' />
            <Button asChild>
-            <Link href="#">Register</Link>
+            <Link href="/register">Register</Link>
           </Button>
         </div>
       </div>
